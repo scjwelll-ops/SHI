@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南京鑫豪高分子材料有限公司</title>
+<style>
+/* ========== Reset & Base ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; color: #333; line-height: 1.6; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-title { text-align: center; font-size: 2rem; font-weight: 700; color: #1a2a3a; margin-bottom: 0.5rem; position: relative; letter-spacing: 1px; }
+.section-subtitle { text-align: center; font-size: 0.92rem; color: #999; margin-bottom: 3rem; letter-spacing: 3px; text-transform: uppercase; }
+.section-divider { width: 50px; height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); margin: 0 auto 1rem; border-radius: 2px; }
+section { padding: 90px 0; }
+section:nth-child(even) { background: #f7f9fb; }
+
+/* ========== Color Variables ========== */
+:root {
+  --primary: #2e7d32;
+  --primary-dark: #1a3a5c;
+  --primary-light: #4caf50;
+  --accent: #2196f3;
+  --accent-dark: #1565c0;
+  --bg-light: #f0f7f0;
+  --text-dark: #1a2a3a;
+  --text-muted: #666;
+  --white: #ffffff;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-hover: 0 10px 36px rgba(0,0,0,0.13);
+  --transition: all 0.3s ease;
+  --gold: #c9a96e;
+  --gold-light: #dfc087;
+  --gold-dark: #b8963e;
+}
+
+/* ========== Header / Nav ========== */
+header {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  transition: var(--transition);
+}
+header.scrolled { background: rgba(255,255,255,0.98); box-shadow: 0 2px 24px rgba(0,0,0,0.1); }
+.navbar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #2e7d32, #4caf50); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 1.2rem; }
+.logo-text { font-size: 1.15rem; font-weight: 700; color: #1a4a2e; letter-spacing: 1px; }
+.logo-text span { color: #2e7d32; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 0.92rem; color: #555; font-weight: 500; transition: var(--transition); position: relative; padding: 4px 0; }
+.nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--primary); transition: var(--transition); }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+.hamburger span { width: 25px; height: 2.5px; background: #1a4a2e; border-radius: 2px; transition: var(--transition); }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+/* ========== Hero Banner ========== */
+.hero {
+  position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: #000000;
+  overflow: hidden; padding-top: 70px;
+}
+/* (removed separate ::after — merged into ::before above) */
+/* Large geometric accent shapes — gold-tinted */
+.hero-geo-1 {
+  position: absolute; top: -18%; right: -6%; width: 520px; height: 520px;
+  border: 1px solid rgba(201,169,110,0.07);
+  border-radius: 40% 60% 30% 70% / 50% 30% 70% 50%;
+  transform: rotate(25deg);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-geo-2 {
+  position: absolute; bottom: -10%; left: -5%; width: 400px; height: 400px;
+  border: 1px solid rgba(201,169,110,0.05);
+  border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%;
+  transform: rotate(-18deg);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-geo-3 {
+  position: absolute; top: 25%; left: -3%; width: 2px; height: 200px;
+  background: linear-gradient(180deg, transparent, rgba(201,169,110,0.12), transparent);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-geo-4 {
+  position: absolute; bottom: 30%; right: 4%; width: 240px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(201,169,110,0.1), transparent);
+  z-index: 0;
+  pointer-events: none;
+}
+/* Extra subtle gold corner accents */
+.hero-geo-5 {
+  position: absolute; top: 8%; right: 6%; width: 60px; height: 60px;
+  border-top: 1px solid rgba(201,169,110,0.15);
+  border-right: 1px solid rgba(201,169,110,0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-geo-6 {
+  position: absolute; bottom: 8%; left: 6%; width: 50px; height: 50px;
+  border-bottom: 1px solid rgba(201,169,110,0.12);
+  border-left: 1px solid rgba(201,169,110,0.12);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; text-align: center; color: #fff; max-width: 920px; padding: 0 24px; }
+.hero-badge {
+  display: inline-block; padding: 8px 24px; border: 1px solid rgba(201,169,110,0.35); border-radius: 30px;
+  font-size: 0.82rem; letter-spacing: 3px; margin-bottom: 1.5rem; 
+  background: rgba(201,169,110,0.08); backdrop-filter: blur(8px);
+  color: var(--gold-light); font-weight: 600;
+}
+.hero h1 { font-size: 3.6rem; font-weight: 900; line-height: 1.15; margin-bottom: 1rem; letter-spacing: 1px; text-shadow: 0 4px 35px rgba(0,0,0,0.5); }
+.hero h1 span { color: var(--gold); text-shadow: 0 0 30px rgba(201,169,110,0.15), 0 4px 35px rgba(0,0,0,0.5); }
+.hero p { font-size: 1.25rem; line-height: 2.0; color: rgba(255,255,255,0.88); margin-bottom: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; text-shadow: 0 2px 20px rgba(0,0,0,0.4); font-weight: 400; letter-spacing: 0.3px; }
+.hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-block; border-radius: 50px; font-weight: 600; transition: var(--transition); cursor: pointer; border: none; letter-spacing: 1px; }
+.btn-primary { padding: 16px 44px; font-size: 1rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #1a1a1a; box-shadow: 0 4px 24px rgba(201,169,110,0.3); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(201,169,110,0.45); }
+.btn-outline { padding: 11px 32px; font-size: 0.88rem; background: transparent; color: var(--gold-light); border: 2px solid rgba(201,169,110,0.5); }
+.btn-outline:hover { background: rgba(201,169,110,0.08); border-color: var(--gold); transform: translateY(-3px); }
+.hero-stats {
+  display: flex; justify-content: center; gap: 0; margin-top: 3rem; padding-top: 2.5rem;
+  border-top: 1px solid rgba(201,169,110,0.15);
+}
+.hero-stat { text-align: center; flex: 1; min-width: 0; }
+.hero-stat .num { font-size: 2.2rem; font-weight: 900; color: var(--gold); text-shadow: 0 2px 20px rgba(201,169,110,0.15); }
+.hero-stat .label { font-size: 0.88rem; color: rgba(255,255,255,0.82); margin-top: 4px; letter-spacing: 1px; font-weight: 500; text-shadow: 0 1px 10px rgba(0,0,0,0.3); }
+
+/* ========== About ========== */
+.about-content { display: flex; gap: 50px; align-items: center; }
+.about-text { flex: 1; }
+.about-text h3 { font-size: 1.6rem; color: #1a2a3a; margin-bottom: 1rem; }
+.about-text p { margin-bottom: 1rem; color: var(--text-muted); line-height: 1.9; text-align: justify; }
+.about-text .highlight { color: var(--primary); font-weight: 600; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 1.5rem; }
+.about-grid-item { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--bg-light); border-radius: 10px; transition: var(--transition); cursor: default; }
+.about-grid-item:hover { transform: translateX(4px); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.about-grid-item .icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.about-grid-item .icon.green { background: #e8f5e9; color: var(--primary); }
+.about-grid-item .icon.blue { background: #e3f2fd; color: var(--accent); }
+.about-grid-item .text { font-size: 0.9rem; color: #555; }
+.about-visual { flex: 0 0 380px; }
+.about-img {
+  height: 380px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); position: relative;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  display: flex; align-items: center; justify-content: center;
+}
+.about-img-inner { text-align: center; color: #fff; padding: 30px; }
+.about-img-inner .big-year { font-size: 4rem; font-weight: 900; line-height: 1; }
+.about-img-inner .slogan { font-size: 1.1rem; margin-top: 10px; opacity: 0.9; }
+
+/* ========== Products ========== */
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
+.product-card {
+  background: #fff; border-radius: 16px; padding: 36px 28px; box-shadow: var(--shadow);
+  transition: var(--transition); border: 1px solid rgba(0,0,0,0.04); position: relative; overflow: hidden;
+}
+.product-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  transform: scaleX(0); transform-origin: left; transition: var(--transition);
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+.product-card:hover::before { transform: scaleX(1); }
+.product-icon { width: 64px; height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.2rem; }
+.product-icon.green-bg { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #2e7d32; }
+.product-icon.blue-bg { background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: #1565c0; }
+.product-icon.amber-bg { background: linear-gradient(135deg, #fff8e1, #ffecb3); color: #e65100; }
+.product-icon.teal-bg { background: linear-gradient(135deg, #e0f2f1, #b2dfdb); color: #00695c; }
+.product-card h3 { font-size: 1.2rem; color: #1a2a3a; margin-bottom: 0.6rem; }
+.product-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; }
+.product-tag { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 1rem; }
+.product-tag.green { background: #e8f5e9; color: #2e7d32; }
+.product-tag.blue { background: #e3f2fd; color: #1565c0; }
+
+/* ========== Products: Fly Ash Subsection ========== */
+.products-subsection {
+  margin-top: 3.5rem; padding-top: 2.5rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.subsection-header { text-align: center; margin-bottom: 2.5rem; }
+.subsection-title {
+  font-size: 1.4rem; font-weight: 700; color: #00695c; margin-bottom: 0.3rem;
+  position: relative; display: inline-block;
+}
+.subsection-title::after {
+  content: ''; display: block; width: 36px; height: 3px;
+  background: linear-gradient(90deg, #00695c, #26a69a);
+  margin: 10px auto 0; border-radius: 2px;
+}
+.subsection-subtitle { font-size: 0.85rem; color: #999; margin-top: 0.8rem; letter-spacing: 2px; }
+.flyash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+.flyash-card {
+  background: #fff; border-radius: 16px; padding: 32px 28px; box-shadow: var(--shadow);
+  transition: var(--transition); border: 1px solid rgba(0,0,0,0.04); position: relative; overflow: hidden;
+}
+.flyash-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #00695c, #26a69a);
+  transform: scaleX(0); transform-origin: left; transition: var(--transition);
+}
+.flyash-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+.flyash-card:hover::before { transform: scaleX(1); }
+.flyash-card .card-num {
+  position: absolute; top: 12px; right: 16px; font-size: 3.2rem; font-weight: 900;
+  color: rgba(0,105,92,0.06); line-height: 1;
+}
+.flyash-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1rem; }
+.flyash-icon.teal-bg { background: linear-gradient(135deg, #e0f2f1, #b2dfdb); color: #00695c; }
+.flyash-icon.green-bg { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #2e7d32; }
+.flyash-icon.blue-bg { background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: #01579b; }
+.flyash-icon.amber-bg { background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #e65100; }
+.flyash-card h3 { font-size: 1.1rem; color: #00695c; margin-bottom: 0.6rem; }
+.flyash-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+.flyash-tag { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 0.8rem; }
+.flyash-tag.teal { background: #e0f2f1; color: #00695c; }
+.flyash-tag.green { background: #e8f5e9; color: #2e7d32; }
+.flyash-summary {
+  margin-top: 2rem; padding: 22px 32px; background: linear-gradient(135deg, #00695c, #00897b);
+  border-radius: 12px; color: #fff; text-align: center;
+}
+.flyash-summary strong { font-size: 1.15rem; display: block; margin-bottom: 6px; }
+.flyash-summary p { font-size: 0.9rem; opacity: 0.92; line-height: 1.7; }
+
+/* ========== Enhanced Card Details ========== */
+.cert-card { position: relative; overflow: hidden; }
+.cert-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+}
+.cert-card:hover::after { transform: scaleX(1); }
+.case-card { position: relative; overflow: hidden; }
+.case-card::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px;
+  background: linear-gradient(135deg, transparent 50%, rgba(46,125,50,0.06) 50%);
+  border-radius: 0 14px 0 0;
+}
+
+/* ========== Certifications ========== */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+.cert-card {
+  background: #fff; border-radius: 14px; padding: 28px 20px; text-align: center;
+  box-shadow: var(--shadow); transition: var(--transition); border: 1px solid rgba(0,0,0,0.04);
+}
+.cert-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+.cert-icon { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+.cert-card h4 { font-size: 0.95rem; color: #1a2a3a; margin-bottom: 0.3rem; font-weight: 600; }
+.cert-card p { font-size: 0.82rem; color: #999; }
+
+/* ========== Cases ========== */
+.cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+.case-card {
+  background: #fff; border-radius: 14px; padding: 28px; box-shadow: var(--shadow);
+  transition: var(--transition); border-left: 4px solid var(--primary); position: relative;
+}
+.case-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.case-card h4 { font-size: 1.05rem; color: #1a2a3a; margin-bottom: 0.4rem; }
+.case-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+.case-badge { display: inline-block; padding: 2px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #e8f5e9; color: #2e7d32; margin-top: 0.6rem; }
+
+/* ========== Contact ========== */
+.contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.contact-info h3 { font-size: 1.4rem; color: #1a2a3a; margin-bottom: 1rem; }
+.contact-info p { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8; }
+.contact-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1rem; }
+.contact-item .icon { width: 40px; height: 40px; border-radius: 10px; background: var(--bg-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+.contact-item .text { font-size: 0.95rem; color: #555; }
+.contact-item .text strong { color: #1a2a3a; display: block; font-size: 0.82rem; margin-bottom: 2px; }
+.contact-map { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); height: 100%; min-height: 340px; }
+.location-card {
+  position: relative; width: 100%; height: 100%; min-height: 340px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.location-card-bg {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 30%, #a5d6a7 60%, #e3f2fd 100%);
+  z-index: 0;
+}
+.location-card-bg::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.location-card-content {
+  position: relative; z-index: 1; text-align: center; padding: 36px 32px;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+  border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  max-width: 88%;
+}
+.location-pin { margin-bottom: 0.6rem; }
+.location-card-content h4 { font-size: 1rem; color: #1a2a3a; margin-bottom: 0.3rem; font-weight: 600; }
+.location-card-content p { font-size: 0.85rem; color: #666; margin-bottom: 1rem; }
+.location-btn {
+  display: inline-block; padding: 10px 24px; background: #2e7d32; color: #fff;
+  border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  transition: var(--transition);
+}
+.location-btn:hover { background: #1b5e20; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(46,125,50,0.3); }
+
+/* ========== Footer ========== */
+footer { background: #0d1b2a; color: rgba(255,255,255,0.65); padding: 50px 0 24px; }
+.footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 30px; }
+.footer-brand p { font-size: 0.9rem; line-height: 1.8; margin-top: 0.8rem; max-width: 360px; color: rgba(255,255,255,0.55); }
+.footer-links h4 { color: #fff; font-size: 0.95rem; margin-bottom: 1rem; font-weight: 600; }
+.footer-links ul li { margin-bottom: 8px; }
+.footer-links ul li a { font-size: 0.88rem; transition: var(--transition); color: rgba(255,255,255,0.55); }
+.footer-links ul li a:hover { color: #81c784; padding-left: 4px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+
+/* ========== Back to Top ========== */
+.back-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; box-shadow: 0 4px 15px rgba(46,125,50,0.4); transition: var(--transition); opacity: 0; visibility: hidden; z-index: 999; }
+.back-top.show { opacity: 1; visibility: visible; }
+.back-top:hover { background: #1b5e20; transform: translateY(-3px); }
+
+/* ========== Responsive ========== */
+@media (max-width: 992px) {
+  .about-content { flex-direction: column; }
+  .about-visual { flex: none; width: 100%; }
+  .about-img { height: 280px; }
+  .contact-wrapper { grid-template-columns: 1fr; }
+  .footer-content { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-stats { gap: 0; }
+}
+@media (max-width: 768px) {
+  .nav-links { position: fixed; top: 72px; left: 0; right: 0; background: rgba(255,255,255,0.98); flex-direction: column; gap: 0; padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .nav-links.open { max-height: 500px; }
+  .nav-links a { display: block; padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+  .hamburger { display: flex; }
+  section { padding: 64px 0; }
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; }
+  .hero-stat .num { font-size: 1.5rem; }
+  .section-title { font-size: 1.6rem; }
+  .products-grid { grid-template-columns: 1fr; }
+  .flyash-grid { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .footer-content { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero-badge { font-size: 0.72rem; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.6rem; }
+  .btn { padding: 12px 28px; font-size: 0.85rem; }
+  .container { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header id="header">
+  <div class="container navbar">
+    <div class="logo">
+      <img src="logoxh.jpg" alt="南京鑫豪高分子材料有限公司" style="height:42px; width:auto; border-radius:6px;">
+      <div class="logo-text">南京鑫豪<span>高分子</span></div>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hero" class="active" onclick="closeMenu()">首页</a>
+      <a href="#about" onclick="closeMenu()">关于我们</a>
+      <a href="#products" onclick="closeMenu()">主营业务</a>
+      <a href="#cert" onclick="closeMenu()">资质荣誉</a>
+      <a href="#cases" onclick="closeMenu()">工程案例</a>
+      <a href="#contact" onclick="closeMenu()">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-geo-1"></div>
+  <div class="hero-geo-2"></div>
+  <div class="hero-geo-3"></div>
+  <div class="hero-geo-4"></div>
+  <div class="hero-geo-5"></div>
+  <div class="hero-geo-6"></div>
+  <div class="hero-content">
+    <div class="hero-badge">国家级高新技术企业 &bull; 深耕环保行业20余年</div>
+    <h1>守护绿色未来<br><span>创新高分子材料</span>科技</h1>
+    <p>南京鑫豪高分子材料有限公司 — 专业从事飞灰稳定化处理药剂、玻璃钢产品及水质稳定剂的研发、制造与技术服务，致力于为环保事业提供优质的系统解决方案。</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-primary">了解更多</a>
+      <a href="#contact" class="btn btn-outline">联系我们</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">2003</div><div class="label">成立时间</div></div>
+      <div class="hero-stat"><div class="num">150+</div><div class="label">企业员工</div></div>
+      <div class="hero-stat"><div class="num">28</div><div class="label">实用新型专利</div></div>
+      <div class="hero-stat"><div class="num">2000t+</div><div class="label">日处理垃圾</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">关于我们</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">ABOUT US  |  品质为本  ·  诚信立业  ·  绿色创新</p>
+    <div class="about-content">
+      <div class="about-text">
+        <h3>深耕环保科技 · 服务绿色未来</h3>
+        <p>南京鑫豪高分子材料有限公司成立于<strong class="highlight">2003年10月</strong>，前身为南京鑫豪化工有限公司。公司位于风景秀丽的首批国家生态示范区——<strong class="highlight">南京高淳</strong>，紧邻宁高高速、宁杭高速以及禄口国际机场，地理位置优越，交通十分便捷。</p>
+        <p>公司占地<strong class="highlight">17000多平方米</strong>，建筑面积<strong class="highlight">5000多平米</strong>，注册资本3000万元，现有员工150余名，其中专业技术骨干<strong class="highlight">36名</strong>。专业从事飞灰稳定化处理药剂、玻璃钢产品及水质稳定剂的研发、制造、销售与相应的技术服务。</p>
+        <p>公司自成立以来，依托高等院校、科研院所技术优势，立足自主，求实创新，不断开拓进取。以实现<strong class="highlight">经济效益、社会责任、环境保护</strong>的协同发展为目标，推进企业可持续发展。</p>
+        <div class="about-grid">
+          <div class="about-grid-item"><div class="icon green">&#9881;</div><div class="text">ISO9001国际质量体系认证</div></div>
+          <div class="about-grid-item"><div class="icon green">&#9881;</div><div class="text">ISO14001环境管理体系认证</div></div>
+          <div class="about-grid-item"><div class="icon blue">&#128737;</div><div class="text">OHSAS18001职业健康安全认证</div></div>
+          <div class="about-grid-item"><div class="icon blue">&#128737;</div><div class="text">安全生产标准化达标企业</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-img">
+          <div class="about-img-inner">
+            <div class="big-year">2003</div>
+            <div class="slogan">始于2003 · 匠心二十余载</div>
+            <div style="margin-top: 12px; font-size: 0.9rem; opacity: 0.8;">国家级高新技术企业</div>
+            <div style="font-size: 0.9rem; opacity: 0.8;">江苏省民营科技企业</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCTS ========== -->
+<section id="products">
+  <div class="container">
+    <h2 class="section-title">主营业务</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">OUR BUSINESS  |  核心技术驱动  ·  多元产品矩阵</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-icon green-bg">&#9838;</div>
+        <h3>XH-07 飞灰稳定化处理药剂</h3>
+        <p>公司自主研发的核心产品，以先进的技术、稳定的品质、合理的价格及优质的售后服务，已成为日处理垃圾2000吨以上的光大环保能源等大型企业的主要供应商。</p>
+        <span class="product-tag green">核心产品</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon blue-bg">&#9838;</div>
+        <h3>玻璃钢产品</h3>
+        <p>主要产品包括玻璃钢管道、贮罐、格栅、现场缠绕大型贮罐、冷却塔、防腐工程等。广泛应用于电力、石化、化工、生物、制药、冶金、轻纺、电子、环保、食品等行业。</p>
+        <span class="product-tag blue">成熟产品线</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon amber-bg">&#9838;</div>
+        <h3>水质稳定剂</h3>
+        <p>专业的水处理解决方案，包括水质稳定剂、离子交换树脂等产品，配合完整的技术服务体系，广泛应用于工业循环水系统、污水处理等领域。</p>
+        <span class="product-tag green">环保配套</span>
+      </div>
+      <div class="product-card">
+        <div class="product-icon teal-bg">&#9838;</div>
+        <h3>环保试剂 &amp; 金属螯合剂</h3>
+        <p>提供环保试剂、固化剂、金属螯合剂、陶粒等多种环保产品，公司拥有"高效复合重金属螯合剂"等多项专利技术，在重金属污染治理领域具备核心优势。</p>
+        <span class="product-tag blue">专利技术</span>
+      </div>
+    </div>
+
+    <!-- 飞灰资源化子分类 -->
+    <div class="products-subsection">
+      <div class="subsection-header">
+        <h3 class="subsection-title">飞灰资源化</h3>
+        <p class="subsection-subtitle">FLY ASH RESOURCE UTILIZATION  |  核心技术  ·  专利驱动  ·  绿色循环</p>
+      </div>
+      <div class="flyash-grid">
+        <div class="flyash-card">
+          <span class="card-num">01</span>
+          <div class="flyash-icon teal-bg">&#9881;</div>
+          <h3>飞灰水洗脱盐技术与装置</h3>
+          <p>公司拥有"垃圾焚烧飞灰水洗脱盐方法及相关装置"等核心专利技术。通过多级逆流水洗工艺，高效去除飞灰中的可溶性氯盐，为飞灰资源化利用提供关键预处理，大幅降低飞灰后续处置的环境风险。</p>
+          <span class="flyash-tag teal">发明专利</span>
+        </div>
+        <div class="flyash-card">
+          <span class="card-num">02</span>
+          <div class="flyash-icon green-bg">&#9881;</div>
+          <h3>XH-07 飞灰螯合稳定化处理</h3>
+          <p>自主研发的XH-07飞灰稳定化处理药剂，以"高效复合重金属螯合剂"为核心配方，对重金属离子具有极强的螯合能力。螯合效果全面符合GB16889-2008国家标准。</p>
+          <span class="flyash-tag green">核心产品</span>
+        </div>
+        <div class="flyash-card">
+          <span class="card-num">03</span>
+          <div class="flyash-icon blue-bg">&#9881;</div>
+          <h3>自动化螯合剂过滤除杂工艺</h3>
+          <p>公司开发的自动化螯合剂过滤除杂工艺，实现药剂制备到投加的全程自动化控制，提升生产效率的同时保证产品品质的一致性。集成智能监控系统，实时优化投加参数。</p>
+          <span class="flyash-tag teal">专利技术</span>
+        </div>
+        <div class="flyash-card">
+          <span class="card-num">04</span>
+          <div class="flyash-icon amber-bg">&#9881;</div>
+          <h3>飞灰资源化利用整体解决方案</h3>
+          <p>从飞灰收集、水洗脱盐、重金属螯合稳定化到资源化终端处置，提供覆盖全流程的技术方案与产品配套。服务范围涵盖工艺设计、设备选型、药剂供应、运行维护。</p>
+          <span class="flyash-tag green">整体方案</span>
+        </div>
+      </div>
+      <div class="flyash-summary">
+        <strong>&#9889; 服务能力</strong>
+        <p>公司服务的垃圾焚烧发电厂日处理能力超过 <strong>2000吨</strong>，产品与服务网络覆盖南京、镇江、丹阳、马鞍山、鹰潭、东海、固镇、澄城等多个城市。拥有 <strong>28项</strong> 实用新型专利及多项发明专利，持续引领飞灰处理技术创新。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTIFICATIONS ========== -->
+<section id="cert">
+  <div class="container">
+    <h2 class="section-title">资质荣誉</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">CERTIFICATIONS &amp; HONORS  |  权威认证  ·  行业认可</p>
+    <div class="cert-grid">
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>高新技术企业</h4><p>国家级高新技术企业认定</p></div>
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>ISO9001国际质量体系认证</h4><p>质量管理体系认证</p></div>
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>ISO14001环境管理体系认证</h4><p>环境管理体系认证</p></div>
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>OHSAS18001认证</h4><p>职业健康安全管理体系认证</p></div>
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>江苏省民营科技企业</h4><p>省级民营科技企业</p></div>
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>江苏省质量信得过企业</h4><p>省级质量信得过企业(产品)</p></div>
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>质量服务诚信AAA级企业</h4><p>江苏省质量服务诚信AAA级</p></div>
+      <div class="cert-card"><span class="cert-icon">&#9989;</span><h4>安全生产标准化达标企业</h4><p>南京高淳区安全生产标准化达标</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CASES ========== -->
+<section id="cases">
+  <div class="container">
+    <h2 class="section-title">工程案例</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">PROJECT CASES  |  客户信赖  ·  品质见证</p>
+    <div class="cases-grid">
+      <div class="case-card">
+        <h4>光大环保能源（南京）有限责任公司</h4>
+        <p>XH-07飞灰稳定化处理药剂核心供应商，长期稳定供货，螯合处理效果符合GB16889-2008国家标准，建立了XH-07螯合剂安全-经济投加比例模型，实现高效稳定运行。</p>
+        <span class="case-badge">核心客户</span>
+      </div>
+      <div class="case-card">
+        <h4>南京环境能源再生有限公司</h4>
+        <p>飞灰稳定化处理长期合作供应商，凭借稳定的产品品质和及时的售后服务，获得客户与主管部门的一致好评。</p>
+        <span class="case-badge">长期合作</span>
+      </div>
+      <div class="case-card">
+        <h4>光大环保能源（鹰潭）有限公司</h4>
+        <p>飞灰螯合剂集中采购中标项目，为鹰潭垃圾焚烧发电项目提供XH-07飞灰稳定化处理药剂及配套技术服务。</p>
+        <span class="case-badge">中标项目</span>
+      </div>
+      <div class="case-card">
+        <h4>光大环保能源（东海）有限公司</h4>
+        <p>东海垃圾焚烧发电项目飞灰螯合剂供应，产品性能稳定，重金属螯合效果优异。</p>
+        <span class="case-badge">中标项目</span>
+      </div>
+      <div class="case-card">
+        <h4>光大环保能源（固镇、澄城）有限公司</h4>
+        <p>固镇与澄城两地垃圾焚烧发电项目飞灰螯合剂集中采购中标，服务区域持续扩展。</p>
+        <span class="case-badge">中标项目</span>
+      </div>
+      <div class="case-card">
+        <h4>光大环保能源（镇江、丹阳、马鞍山）有限公司</h4>
+        <p>镇江、丹阳、马鞍山区域飞灰螯合剂集中采购中标，公司产品与服务网络覆盖长三角多地。</p>
+        <span class="case-badge">中标项目</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">联系我们</h2>
+    <div class="section-divider"></div>
+    <p class="section-subtitle">CONTACT US  |  期待与您的合作</p>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>南京鑫豪高分子材料有限公司</h3>
+        <p>公司秉承"品质与诚信为发展之基"的理念，竭诚为广大客户提供优质的产品与专业的技术服务。欢迎各界朋友来电垂询、莅临考察。</p>
+        <div class="contact-item">
+          <div class="icon">&#128205;</div>
+          <div class="text"><strong>公司地址</strong>南京市高淳区东坝街道芜太路26号</div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">&#128222;</div>
+          <div class="text"><strong>联系电话</strong>025-68597661</div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">&#127760;</div>
+          <div class="text"><strong>官方网站</strong><a href="https://www.njxh.cn" target="_blank" style="color:#2e7d32;">www.njxh.cn</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">&#128188;</div>
+          <div class="text"><strong>法人代表</strong>芮立新</div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">&#128176;</div>
+          <div class="text"><strong>注册资本</strong>3000万元</div>
+        </div>
+      </div>
+      <div class="contact-map">
+        <div class="location-card">
+          <div class="location-card-bg"></div>
+          <div class="location-card-content">
+            <div class="location-pin">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="#2e7d32">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </div>
+            <h4>南京市高淳区东坝街道芜太路26号</h4>
+            <p>南京鑫豪高分子材料有限公司</p>
+            <a href="https://uri.amap.com/marker?position=118.9614,31.3218&name=南京鑫豪高分子材料有限公司" target="_blank" class="location-btn">在高德地图中查看 &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;">
+          <img src="logoxh.jpg" alt="南京鑫豪高分子材料有限公司" style="height:42px; width:auto; border-radius:6px;">
+          <div class="logo-text" style="color:#fff;">南京鑫豪<span style="color:#81c784;">高分子</span></div>
+        </div>
+        <p>专业从事飞灰稳定化处理药剂、玻璃钢产品及水质稳定剂的研发、制造与技术服务，致力于为环保事业提供优质的系统解决方案。</p>
+      </div>
+      <div class="footer-links">
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#hero">首页</a></li>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#products">主营业务</a></li>
+          <li><a href="#cert">资质荣誉</a></li>
+          <li><a href="#cases">工程案例</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>联系方式</h4>
+        <ul>
+          <li style="font-size:0.88rem; color:rgba(255,255,255,0.55);">电话：025-68597661</li>
+          <li style="font-size:0.88rem; color:rgba(255,255,255,0.55);">官网：www.njxh.cn</li>
+          <li style="font-size:0.88rem; color:rgba(255,255,255,0.55);">地址：南京市高淳区东坝街道芜太路26号</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 南京鑫豪高分子材料有限公司 版权所有 &nbsp;|&nbsp; 苏ICP备XXXXXXXX号</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== BACK TO TOP ========== -->
+<button class="back-top" id="backTop" onclick="scrollToTop()">&#8593;</button>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ---- Hamburger Menu ----
+function toggleMenu() {
+  document.getElementById('hamburger').classList.toggle('active');
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('hamburger').classList.remove('active');
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// ---- Nav Active on Scroll ----
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+function updateActiveLink() {
+  let current = '';
+  sections.forEach(s => {
+    const top = s.offsetTop - 160;
+    if (window.scrollY >= top) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+// ---- Header Scroll Effect ----
+const header = document.getElementById('header');
+function handleScroll() {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 500);
+  updateActiveLink();
+}
+window.addEventListener('scroll', handleScroll);
+
+// ---- Back to Top ----
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---- Smooth scroll for anchor links (fallback) ----
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const id = this.getAttribute('href');
+    if (id === '#') return;
+    e.preventDefault();
+    const el = document.querySelector(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ---- Scroll-based reveal animation ----
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+document.querySelectorAll('.product-card, .flyash-card, .cert-card, .case-card, .about-content, .contact-wrapper').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+
+// ---- Trigger initial check ----
+handleScroll();
+</script>
+</body>
+</html>
